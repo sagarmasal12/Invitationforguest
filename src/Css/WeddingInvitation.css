@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.invitation-container {
+  min-height: 100vh;
+  width: 100%;
+  background: url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc")
+    center center/cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+.overlay {
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+
+  width: 100%;
+  max-width: 500px;
+
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+
+  animation: fadeIn 2s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.couple-name {
+  font-size: 3rem;
+  color: #d63384;
+  margin: 20px 0;
+  line-height: 1.2;
+}
+
+.date,
+.venue,
+.message {
+  margin-top: 15px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.btn {
+  margin-top: 25px;
+  padding: 14px 30px;
+  border: none;
+  background: #d63384;
+  color: white;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.4s;
+  font-size: 16px;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating Hearts */
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+}
+
+.heart::after {
+  left: -10px;
+}
+
+.heart1 {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.heart2 {
+  left: 30%;
+  animation-delay: 2s;
+}
+
+.heart3 {
+  left: 60%;
+  animation-delay: 4s;
+}
+
+.heart4 {
+  left: 85%;
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  from {
+    bottom: -50px;
+    opacity: 1;
+  }
+
+  to {
+    bottom: 110%;
+    opacity: 0;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .card {
+    padding: 30px 20px;
+  }
+
+  .couple-name {
+    font-size: 2.3rem;
+  }
+
+  .date,
+  .venue,
+  .message {
+    font-size: 16px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 15px;
+    border-radius: 15px;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+  }
+
+  .couple-name {
+    font-size: 2rem;
+  }
+
+  .date,
+  .venue,
+  .message {
+    font-size: 14px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .heart {
+    width: 15px;
+    height: 15px;
+  }
+
+  .heart::before,
+  .heart::after {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 320px) {
+  .couple-name {
+    font-size: 1.6rem;
+  }
+
+  .date,
+  .venue,
+  .message {
+    font-size: 13px;
+  }
+}
